@@ -1,13 +1,16 @@
 language: go
 
 go:
-  - 1.6
-  - 1.7
+  - 1.6.4
+  - 1.7.6
   - 1.8
-  - tip
+  - 1.11
+
+install: skip
 
 script:
-  - go test -v
+  - bash -o pipefail -c 'go test -v 2>&1 | tee go-test-output.txt'
+  - 'echo "Test summary: passed=$(grep -c -- "--- PASS" go-test-output.txt) failed=$(grep -c -- "--- FAIL" go-test-output.txt) skipped=$(grep -c -- "--- SKIP" go-test-output.txt)"'
 
 notifications:
   webhooks:
